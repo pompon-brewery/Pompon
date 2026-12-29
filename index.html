@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#1c1410">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="description" content="Pompon Brasseur — jeu incrémental de la bière. Brasse, recrute, fais tourner la roue de la soif et grimpe au classement commun.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M22 30h48v52a8 8 0 0 1-8 8H30a8 8 0 0 1-8-8z' fill='%23f59e0b'/%3E%3Cpath d='M70 42h6a12 12 0 0 1 0 24h-6' fill='none' stroke='%23d97706' stroke-width='8'/%3E%3Ccircle cx='34' cy='28' r='12' fill='%23fff8ea'/%3E%3Ccircle cx='52' cy='22' r='14' fill='%23fff8ea'/%3E%3Ccircle cx='66' cy='29' r='10' fill='%23fff8ea'/%3E%3C/svg%3E">
 <title>Pompon Brasseur — Idle Bière</title>
@@ -518,6 +520,16 @@ footer{color:var(--dim);font-size:12px;text-align:center;margin-top:26px;line-he
 .mkt-actions{display:flex;gap:8px;margin-top:10px}
 .mkt-btn{flex:1;flex-direction:column;gap:0;justify-content:center;padding:8px 10px;min-height:48px}
 .mkt-btn small{font-size:11px;font-weight:700;opacity:.8}
+/* Carte étroite (mobile, ou grille desktop en 2 colonnes) : l'indice ne
+   doit pas écraser le nom du houblon. Sans borne, .mkt-index (flex:none)
+   prend la largeur de son sous-titre entier (« +10 % par rapport à la
+   moyenne ») et le nom/pastille débordent par-dessus. On borne l'indice :
+   le sous-titre passe sur deux lignes, la valeur reste sur une, et la
+   colonne du nom garde sa place. */
+.mkt-top{gap:10px}
+.mkt-index{flex:0 1 104px;min-width:0}
+.mkt-index .val{white-space:nowrap}
+.mkt-name{overflow-wrap:break-word}
 @media(prefers-reduced-motion:reduce){.bubble,.foam,.fillbubble,.fillstream,.fillsplash,.filltap-lever,.smoke,.portal,.flame,.dogbob,.tail,.leg,.eye,.ear-flop,.hop-golden,.claim-glow,.bulb-a,.bulb-b,.pointer-wobble,.scene-pop,.scene-bob,.cloud-drift,.zzz-float,.combo-hot,.paw-bounce,.fallhop .ic,.fallhop.golden,.cust.new,.cust.low .avatar,.cust.wrong,.servebtns button.flash-bad{animation:none}.float-label,.particle,.confetti,.mg-pop,.mg-ring,.mg-splat,.serve-float{animation-duration:.01s}}
 /* ===== Ta brasserie : peinture vivante, un élément par producteur =====
    La cabane seule au départ, puis chaque producteur acheté (1 à 100)
@@ -7261,6 +7273,15 @@ function init() {
 }
 init();
 
+</script>
+<script>
+/* PWA / TWA Play Store : service worker minimal, uniquement sur le site public.
+   Aucun effet sur la sauvegarde, le classement ou les mécaniques. */
+if ('serviceWorker' in navigator && location.hostname === 'pompon-brewery.github.io') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
